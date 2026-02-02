@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>From My Heart 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Baloo 2',cursive;}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#0e0b1f,#04030a);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+.spark{
+  position:fixed;
+  top:-40px;
+  font-size:1.3rem;
+  animation:fall linear infinite;
+  opacity:.8;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg);}
+}
+
+.card{
+  width:94%;
+  max-width:480px;
+  margin:4vh auto;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);
+  border-radius:32px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.8);
+}
+
+.title{
+  font-size:2rem;
+  font-weight:800;
+  color:#bba7ff;
+  margin-bottom:12px;
+}
+
+.question{
+  margin:18px 0;
+  font-size:1.05rem;
+  line-height:1.9;
+  color:#e8e6ff;
+}
+
+.options button{
+  width:100%;
+  margin:10px 0;
+  padding:14px;
+  border:none;
+  border-radius:26px;
+  font-size:1.05rem;
+  font-weight:700;
+  background:linear-gradient(135deg,#8f7cff,#6a55ff);
+  color:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+.options button:hover{transform:scale(1.04);}
+
+.section{display:none;animation:fade 1.2s forwards;}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.photos{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:22px;
+}
+
+.photos img{
+  width:100%;
+  border-radius:18px;
+  opacity:0;
+  animation:photoFade 1.2s forwards;
+}
+
+.photos img:nth-child(1){animation-delay:.2s}
+.photos img:nth-child(2){animation-delay:.5s}
+.photos img:nth-child(3){animation-delay:.8s}
+.photos img:nth-child(4){animation-delay:1.1s}
+
+@keyframes photoFade{
+  to{opacity:1;transform:scale(1)}
+}
+
+.love{
+  margin-top:20px;
+  font-size:1.08rem;
+  line-height:2;
+  color:#f1efff;
+}
+
+.footer{
+  margin-top:24px;
+  font-size:.75rem;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const spark=["✨","💗","🌙"];
+for(let i=0;i<28;i++){
+ let s=document.createElement("div");
+ s.className="spark";
+ s.innerHTML=spark[Math.floor(Math.random()*spark.length)];
+ s.style.left=Math.random()*100+"vw";
+ s.style.animationDuration=6+Math.random()*6+"s";
+ document.body.appendChild(s);
+}
+
+let step=0;
+function nextStep(){
+ document.querySelectorAll(".section")[step].style.display="none";
+ step++;
+ document.querySelectorAll(".section")[step].style.display="block";
+}
+</script>
+
+<div class="card">
+  <div class="title">A Few Honest Questions 🤍</div>
+
+  <!-- Q1 -->
+  <div class="section" style="display:block">
+    <div class="question">What makes love last?</div>
+    <div class="options">
+      <button onclick="nextStep()">Understanding</button>
+      <button onclick="nextStep()">Choosing each other daily</button>
+      <button onclick="nextStep()">Patience</button>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="section">
+    <div class="question">What does distance really test?</div>
+    <div class="options">
+      <button onclick="nextStep()">Faith</button>
+      <button onclick="nextStep()">Consistency</button>
+      <button onclick="nextStep()">Trust</button>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="section">
+    <div class="question">What matters more than words?</div>
+    <div class="options">
+      <button onclick="nextStep()">Effort</button>
+      <button onclick="nextStep()">Presence</button>
+      <button onclick="nextStep()">Respect</button>
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="section">
+    <div class="love">
+      <b>English:</b><br>
+      Loving you from a distance taught me<br>
+      how deeply a heart can stay connected 🤍<br><br>
+
+      <b>Hindi:</b><br>
+      दूरियाँ सिर्फ रास्ते बदलती हैं,<br>
+      एहसास कभी नहीं 💫<br><br>
+
+      Aarya,<br>
+      this is not a promise,<br>
+      just my honest feeling 🤍
+    </div>
+
+    <div class="photos">
+      <img src="aarya1.jpeg" alt="Aarya">
+      <img src="aarya2.jpeg" alt="Aarya">
+      <img src="aarya3.jpeg" alt="Aarya">
+      <img src="aarya4.jpeg" alt="Aarya">
+    </div>
+  </div>
+
+  <div class="footer">Created by Shravan Malave</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Propose Day 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Baloo 2',cursive;}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(180deg,#14060d,#2b0b1b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#fff;
+}
+
+.heart{
+  position:absolute;
+  bottom:-40px;
+  font-size:1.4rem;
+  animation:float 8s linear infinite;
+  opacity:.7;
+}
+@keyframes float{
+  to{transform:translateY(-120vh) rotate(360deg);}
+}
+
+.card{
+  width:92%;
+  max-width:420px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  border-radius:30px;
+  padding:32px;
+  text-align:center;
+  box-shadow:0 30px 90px rgba(0,0,0,.7);
+}
+
+h1{
+  font-size:2.2rem;
+  color:#ff9acb;
+  margin-bottom:14px;
+}
+
+p{
+  font-size:1.05rem;
+  line-height:1.9;
+  color:#ffe3f1;
+  margin-bottom:22px;
+}
+
+button{
+  padding:14px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:1.05rem;
+  font-weight:700;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff6fae,#ff3f8e);
+  color:#fff;
+  transition:.3s;
+}
+button:hover{transform:scale(1.05);}
+</style>
+</head>
+
+<body>
+
+<script>
+const hearts=["💗","🌸","✨"];
+for(let i=0;i<24;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=6+Math.random()*6+"s";
+ document.body.appendChild(h);
+}
+</script>
+
+<div class="card">
+  <h1>Propose Day 🤍</h1>
+
+  <p>
+    Some feelings are not loud,<br>
+    they are honest and patient 💫<br><br>
+
+    This page is not a pressure,<br>
+    it’s just my heart speaking.
+  </p>
+
+  <button onclick="location.href='quiz.html'">
+    Continue ➝
+  </button>
+</div>
+
+</body>
+</html>
